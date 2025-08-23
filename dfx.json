@@ -1,0 +1,27 @@
+{
+  "canisters": {
+    "on_chain_social_backend": {
+      "candid": "src/on_chain_social_backend/on_chain_social_backend.did",
+      "package": "on_chain_social_backend",
+      "type": "rust"
+    },
+    "on_chain_social_frontend": {
+      "dependencies": [
+        "on_chain_social_backend"
+      ],
+      "source": [
+        "src/on_chain_social_frontend/dist"
+      ],
+      "type": "assets",
+      "workspace": "on_chain_social_frontend"
+    }
+  },
+  "defaults": {
+    "build": {
+      "args": "",
+      "packtool": ""
+    }
+  },
+  "output_env_file": ".env",
+  "version": 1
+}
