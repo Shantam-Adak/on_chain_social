@@ -1,21 +1,58 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width" />
-  <title>IC Hello Starter</title>
-  <base href="/" />
-  <link rel="icon" href="/favicon.ico" />
+  <meta charset="utf-8" />
+  <title>On-Chain Social (ICP)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
-
 <body>
-  <div class="browser-warning">
-    ⚠️ If this page appears broken, try reloading. If the problem persists, try switching browsers; Chrome or
-    Firefox are recommended.
-  </div>
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
-</body>
+  <header>
+    <h1>On-Chain Social</h1>
+    <div id="identity">
+      <span id="principal">Loading principal…</span>
+    </div>
+  </header>
 
+  <section class="card">
+    <h2>Profile</h2>
+    <div class="row">
+      <input id="handle" placeholder="handle (optional)" />
+      <input id="bio" placeholder="bio (optional)" />
+      <button id="saveProfile">Save</button>
+    </div>
+    <div id="myProfile" class="muted"></div>
+  </section>
+
+  <section class="card">
+    <h2>Create Post</h2>
+    <textarea id="postInput" maxlength="280" placeholder="What's happening? (max 280)"></textarea>
+    <div class="row">
+      <span id="charCount" class="muted">0 / 280</span>
+      <button id="postBtn">Post</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Timeline</h2>
+    <div id="feed"></div>
+    <div class="row">
+      <button id="moreBtn">Load more</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Follow</h2>
+    <input id="followPrincipal" placeholder="Principal to follow (aaaaa-aa…)" />
+    <div class="row">
+      <button id="followBtn">Follow</button>
+      <button id="unfollowBtn">Unfollow</button>
+    </div>
+    <div id="followingList" class="muted"></div>
+  </section>
+
+  <footer class="muted">Built with Rust canisters + vanilla JS</footer>
+
+  <script type="module" src="script.js"></script>
+</body>
 </html>
